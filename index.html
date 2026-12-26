@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-shift="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Howie's Wings, Fries &amp; Tires | Official Days With Howie 1 &amp; 2</title>
+  <meta name="description" content="Official download counter for Days With Howie (v1.1.0) and Days With Howie 2: The Unreachable (v1.0.0) for Apple Silicon Mac and Windows 64-bit.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="awning-stripes" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="sign-brand" href="#top">
+        <img class="sign-logo" src="./favicon.svg" alt="Howie's Wings, Fries and Tires logo" width="44" height="44">
+        <div>
+          <div class="sign-title">HOWIE'S WINGS, FRIES &amp; TIRES</div>
+          <div class="sign-sub">OFFICIAL GAME COUNTER  |  FREE &amp; OFFLINE</div>
+        </div>
+      </a>
+
+      <nav class="topbar-controls" aria-label="Page navigation">
+        <a class="nav-jump" href="#gallery">Screenshots</a>
+        <a class="nav-jump" href="#crew">The Crew</a>
+        <a class="nav-jump" href="#collection">Both Games</a>
+        <button type="button" class="shift-btn" id="shiftToggle" aria-pressed="false">
+          Switch to Night Shift
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="top">
+    <section class="menu-marquee" aria-label="Game selector">
+      <div class="marquee-copy">
+        <span class="marquee-kicker">NOW SERVING GAMES 1 &amp; 2</span>
+        <h1>Pick Your Shift at Howie's!</h1>
+        <p>
+          Two full 14-day comedy-mystery RPGs built in Godot 4.7.2. Fry wings, mop floors,
+          race a black Dodge Challenger SRT against Barry's red Pontiac Torrent, and survive
+          what waits behind the restaurant.
+        </p>
+      </div>
+
+      <div class="special-switcher" role="tablist" aria-label="Choose a game">
+        <button
+          type="button"
+          class="special-card active"
+          id="tab-dwh2"
+          role="tab"
+          aria-selected="true"
+          data-game="dwh2"
+        >
+          <span class="sp-tag">TODAY'S SPECIAL #2</span>
+          <span class="sp-name">Days With Howie 2</span>
+          <span class="sp-sub">The Unreachable (v1.0.0)</span>
+        </button>
+
+        <button
+          type="button"
+          class="special-card"
+          id="tab-dwh1"
+          role="tab"
+          aria-selected="false"
+          data-game="dwh1"
+        >
+          <span class="sp-tag">ORIGINAL CLASSIC #1</span>
+          <span class="sp-name">Days With Howie</span>
+          <span class="sp-sub">The First 14 Days (v1.1.0)</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="gameShowcase" aria-live="polite"></div>
+
+    <section class="corkboard" id="crew" aria-labelledby="crewHeading">
+      <div class="cork-header">
+        <h2 class="cork-title" id="crewHeading">Meet the Night Shift Crew</h2>
+        <span class="cork-hint">Click any employee to hear from them!</span>
+      </div>
+      <div class="crew-grid" id="crewGrid"></div>
+      <div class="crew-bubble" id="crewBubble">
+        <strong>Howie:</strong> "Welcome to Howie's Wings, Fries &amp; Tires. Grab a free download and keep the tires off the curb."
+      </div>
+    </section>
+
+    <section id="collection" aria-labelledby="collectionHeading">
+      <div class="menu-panel" style="margin-bottom: 24px;">
+        <h2 class="section-heading" id="collectionHeading">Recommended Play Order (Both Games)</h2>
+        <div class="series-grid">
+          <article class="series-card">
+            <img src="./assets/shots/dwh1-title.webp" alt="Days With Howie 1 title screen" loading="lazy" width="960" height="720">
+            <div class="series-body">
+              <h3>1. Days With Howie (v1.1.0)</h3>
+              <p>
+                Start here! Milo Reed takes a suspicious job at Howie's, works 3D kitchen and dining shifts,
+                and crosses into the Flipside for turn-based RPG battles.
+              </p>
+              <div class="series-actions">
+                <a class="mini-btn" style="background:#178a5b;color:#fff;" href="./play/game1/">Play in Browser!</a>
+                <button type="button" class="mini-btn" data-jump-game="dwh1">View Game 1</button>
+                <a class="mini-btn" href="https://drive.google.com/file/d/1XBGev_FT5qdvBogYhDhpGF4EWYvRAr7D/view" target="_blank" rel="noopener noreferrer">Mac Download</a>
+                <a class="mini-btn" href="https://drive.google.com/file/d/1CKTw78dkxGWtLdNjaSD3kQ-wq3VI7BbF/view" target="_blank" rel="noopener noreferrer">Windows Download</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="series-card">
+            <img src="./assets/shots/dwh2-title.webp" alt="Days With Howie 2 title screen" loading="lazy" width="960" height="720">
+            <div class="series-body">
+              <h3>2. Days With Howie 2: The Unreachable (v1.0.0)</h3>
+              <p>
+                The bigger sequel! Live Challenger SRT cockpit racing against Barry's AWD Torrent,
+                18-track original OST, Mabel joining your party, bullet-hell RPG combat, and playable epilogue.
+              </p>
+              <div class="series-actions">
+                <a class="mini-btn" style="background:#178a5b;color:#fff;" href="./play/game2/">Play in Browser!</a>
+                <button type="button" class="mini-btn" data-jump-game="dwh2">View Game 2</button>
+                <a class="mini-btn" href="https://drive.google.com/file/d/1ok8i2XiXZgLiBzM3XQXLQgWMcTSjeUKw/view" target="_blank" rel="noopener noreferrer">Mac Download</a>
+                <a class="mini-btn" href="https://drive.google.com/file/d/1Co1Fh0fRLF8TXf9FsmxD-NMSjugp8dcZ/view" target="_blank" rel="noopener noreferrer">Windows Download</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>Days With Howie 1 &amp; 2</strong> by Devon Turner &amp; august988  |  Built with Godot 4.7.2  |  100% Free &amp; Offline
+    </p>
+    <p style="margin-top: 6px; font-size: 0.82rem;">
+      Psst... try typing <code>howie</code> on your keyboard.
+    </p>
+  </footer>
+
+  <!-- Native Modal Lightbox (Modern Web Guidance: <dialog closedby="any">) -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lbTitle">
+    <div class="lb-head">
+      <h1 class="lb-title" id="lbTitle">Screenshot Preview</h1>
+      <form method="dialog">
+        <button type="submit" class="lb-close" autofocus>Close [ESC]</button>
+      </form>
+    </div>
+    <img class="lb-img" id="lbImg" src="" alt="" width="960" height="720">
+    <div class="lb-foot">
+      <span id="lbCounter">1 / 6</span>
+      <div class="lb-nav">
+        <button type="button" class="lb-btn" id="lbPrev">&lt; Prev</button>
+        <button type="button" class="lb-btn" id="lbNext">Next &gt;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="secret-toast" id="secretToast" role="status" aria-live="polite">
+    HOWIE APPROVED! Free All-Season Tire Unlocked!
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

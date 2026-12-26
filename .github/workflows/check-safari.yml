@@ -9,7 +9,11 @@ permissions: {}
 jobs:
   check:
     if: github.repository == 'thesharkzmanout/days-with-howie' && github.actor == 'thesharkzmanout'
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     steps:
       - name: Check WebGL in both games with SafariDriver
@@ -52,7 +56,7 @@ jobs:
                 ctx[name]=function(...a) {
                   if (name.startsWith('draw')) {if(!d.draws)event('first draw');d.draws++;}
                   else if (name==='compileShader') d.shaders++;
-                  else if (name==='bufferData') {let n=typeof a[1]==='number'?a[1]:(a[1]?.byteLength||0); d.largestBuffer=Math.max(d.largestBuffer,n);d.bytes+=n}
+                  else if (name==='bufferData') {let n=typeof a[1]==='number'?a[1]:(a[4]||a[1]?.byteLength||0); d.largestBuffer=Math.max(d.largestBuffer,n);d.bytes+=n}
                   else if (typeof a[3]==='number'&&typeof a[4]==='number') d.biggestTexture=Math.max(d.biggestTexture,a[3]*a[4]);
                   return real.apply(this,a)
                 }

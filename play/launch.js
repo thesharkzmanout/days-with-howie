@@ -19,7 +19,6 @@
   const webkit = /AppleWebKit\//.test(ua) &&
     (!/(?:Chrome|Chromium|Edg|OPR)\//.test(ua) || /iPad|iPhone|iPod/.test(ua));
   const direct = webkit || retrying;
-  let engine;
   let stopped = false;
   let launching = true;
 
@@ -99,14 +98,12 @@
       status.appendChild(retry);
       retry.focus();
     }
-    if (graphics && engine) {
-      try { engine.requestQuit(); } catch (_) { /* The runtime may already be gone. */ }
-    }
   }
   const glError = 'WebGL stopped responding. Reload to return to the title screen, or open this game in Chrome or Firefox.';
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
-    event.stopImmediatePropagation(); // Replace the export's blocking reload alert.
+    // The engine listener pauses rendering and sound without tearing down
+    // audio that may still be decoding. This page handles the visible recovery.
     fail(glError, true);
   }, true);
 
@@ -136,7 +133,7 @@
       const pack = config.executable + '.pck';
       config.args = ['--main-pack', pack, ...config.args];
       if (retrying) config.args.push('--max-fps', '30');
-      engine = new Engine(config);
+      const engine = new Engine(config);
       await Promise.all([engine.init(config.executable), engine.preloadFile(pack, pack)]);
       await visible();
       if (stopped) return;
@@ -156,7 +153,7 @@
         fail('Browser support needed for ' + missing.join(', ') + '.');
         return;
       }
-      engine = new Engine(config);
+      const engine = new Engine(config);
       await engine.startGame({});
     }
     if (stopped) return;

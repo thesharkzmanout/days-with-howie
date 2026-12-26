@@ -24,6 +24,9 @@ jobs:
           git checkout -q FETCH_HEAD -- play
           /usr/bin/safaridriver --version
           sudo /usr/bin/safaridriver --enable
+          uname -m
+          open -a Safari about:blank
+          sleep 5
           python3 -u - <<'PYTHON'
           import http.server, subprocess, json, time, threading, urllib.request, urllib.error, sys, os
           from pathlib import Path
@@ -77,7 +80,7 @@ jobs:
           def api(path, data=None, method=None):
               req=urllib.request.Request('http://127.0.0.1:4651'+path, headers={'Content-Type':'application/json'},data=None if data is None else json.dumps(data).encode(), method=method)
               try:
-                  with urllib.request.urlopen(req,timeout=60) as r:
+                  with urllib.request.urlopen(req,timeout=90) as r:
                       return json.load(r)['value']
               except urllib.error.HTTPError as e:
                   raise RuntimeError(e.read().decode()[:600])
@@ -88,7 +91,14 @@ jobs:
                       break
                   except Exception:time.sleep(.25)
               capabilities={'alwaysMatch':{'browserName':'safari','pageLoadStrategy':'eager'}}
-              session=api('/session',{'capabilities':capabilities})
+              for attempt in range(2):
+                  try:
+                      session=api('/session',{'capabilities':capabilities})
+                      break
+                  except (RuntimeError,TimeoutError):
+                      if attempt: raise
+                      print('Retrying Safari connection')
+                      time.sleep(3)
               base='/session/'+session['sessionId']
               print('Testing Safari',session['capabilities'].get('browserVersion'))
               failures=[]
@@ -109,6 +119,46 @@ jobs:
                   print('Result game',game,json.dumps(report))
                   if (not report.get('active') or report.get('lost') or report.get('alerts') or first is None or report.get('draws',0)<=first+3):
                       failures.append(game)
+              if not failures:
+                  root='https://thesharkzmanout.github.io/days-with-howie/play/'
+                  def evaluate(script):
+                      return api(base+'/execute/sync',{'args':[], 'script':script})
+                  for game in (1,2):
+                      url=root+f'game{game}/?build='+os.environ['GITHUB_SHA'][:10]
+                      for i in range(17):
+                          try:
+                              with urllib.request.urlopen(url+'&poll='+str(i),timeout=8) as response:
+                                  if b'launch.js?v=direct2' in response.read(): break
+                          except OSError: pass
+                          time.sleep(5)
+                      else: sys.exit('Timed out waiting for deployment')
+                      api(base+'/url',{'url':url})
+                      for i in range(60):
+                          time.sleep(1)
+                          state=evaluate("""const canvas=document.getElementById('canvas');
+                            const ready=canvas && !document.getElementById('status');
+                            const gl=ready && canvas.getContext('webgl2');
+                            return {ready:!!ready, active:!!gl && !gl.isContextLost(),
+                              size:canvas && [canvas.width,canvas.height],
+                              retry:!!document.querySelector('#recovery'),
+                              counter:document.querySelector('.bar-left a')?.href,
+                              loader:document.querySelector('script[src*="launch.js"]')?.src};""")
+                          if state.get('retry') or state.get('ready'): break
+                      print('Live game',game,json.dumps(state))
+                      if not state.get('active') or state.get('retry') or state.get('size')!=[960,720]:
+                          failures.append(game)
+                          continue
+                      time.sleep(3)
+                      if not evaluate("return !document.querySelector('#status') && !document.querySelector('#canvas').getContext('webgl2').isContextLost()"):
+                          failures.append(game)
+                          continue
+                      evaluate("document.querySelector('.bar-left a').click()")
+                      for i in range(15):
+                          time.sleep(1)
+                          info=evaluate("""return [location.href, document.querySelector('button[data-game][aria-selected="true"]')?.dataset.game]""")
+                          if info==['https://days-with-howie.pages.dev/#dwh'+str(game),'dwh'+str(game)]: break
+                      else: failures.append(game)
+                      print('Counter',game,info)
               api(base,method='DELETE')
               if failures:sys.exit('Check Safari startup for '+str(failures))
           finally:

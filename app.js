@@ -18,7 +18,7 @@ const GAMES = {
     id: "dwh3",
     title: "Days With Howie 3: The Fantastic, Bombastic, Amazing Sequel",
     version: "Official v2.2.0 Gold",
-    releaseDate: "Dec 26, 2026",
+    releaseDate: "Dec 27, 2026",
     team: "Devon Turner, august988, Antigravity & Codex",
     engine: "Godot 4.7.2 (GL Compatibility)",
     display: "960 x 720 (4:3) + 3D SRT8 + Undertale Combat",
@@ -70,19 +70,19 @@ const GAMES = {
         cls: "primary",
         label: "Download for Apple Silicon Mac",
         sub: "DaysWithHowie3-v2.2.0-Apple-Silicon.zip (131.3 MB)",
-        url: "https://drive.google.com/file/d/1yyH_O4HUJH97FvMkBMPcjfvlQIfoyZE_/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-3-v2.2.0/DaysWithHowie3-v2.2.0-Apple-Silicon.zip"
       },
       {
         cls: "primary",
         label: "Download for Windows x64",
         sub: "DaysWithHowie3-v2.2.0-Windows-x64.zip (139.0 MB)",
-        url: "https://drive.google.com/file/d/1tLY6BilEIXkSCKR5d613qOhYyQR2Jvse/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-3-v2.2.0/DaysWithHowie3-v2.2.0-Windows-x64.zip"
       },
       {
         cls: "secondary",
         label: "Portable Godot Pack (.pck)",
         sub: "DaysWithHowie3-v2.2.0.pck (106.3 MB)",
-        url: "https://drive.google.com/file/d/1QFmHB43Y0DXfga0taJSlakp2qooWjBaw/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-3-v2.2.0/DaysWithHowie3-v2.2.0.pck"
       }
     ],
     features: [
@@ -115,7 +115,7 @@ const GAMES = {
     id: "dwh2",
     title: "Days With Howie 2: The Unreachable",
     version: "Official v1.0.0",
-    releaseDate: "Dec 22, 2026",
+    releaseDate: "Dec 27, 2026",
     team: "Devon Turner, august988, Antigravity & Codex",
     engine: "Godot 4.7.2 (GL Compatibility)",
     display: "960 x 720 (4:3) / 640 x 480 RPG",
@@ -167,25 +167,25 @@ const GAMES = {
         cls: "primary",
         label: "Download for Apple Silicon Mac",
         sub: "DaysWithHowie2-v1.0.0-Apple-Silicon.zip (89.4 MB)",
-        url: "https://drive.google.com/file/d/1ok8i2XiXZgLiBzM3XQXLQgWMcTSjeUKw/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-2-v1.0.0/DaysWithHowie2-v1.0.0-Apple-Silicon.zip"
       },
       {
         cls: "primary",
         label: "Download for Windows x64",
         sub: "DaysWithHowie2-v1.0.0-Windows-x64.zip (97.2 MB)",
-        url: "https://drive.google.com/file/d/1Co1Fh0fRLF8TXf9FsmxD-NMSjugp8dcZ/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-2-v1.0.0/DaysWithHowie2-v1.0.0-Windows-x64.zip"
       },
       {
         cls: "secondary",
         label: "Portable Godot Pack (.pck)",
         sub: "DaysWithHowie2-v1.0.0.pck (62.5 MB)",
-        url: "https://drive.google.com/file/d/1KbbKUkYwWSMTwFm7tKOJDGqOGIsXdMq0/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-2-v1.0.0/DaysWithHowie2-v1.0.0.pck"
       },
       {
         cls: "subtle",
         label: "Spoiler-Free Player Guide",
         sub: "PLAY-v1.0.0.md (Controls & Tips)",
-        url: "https://docs.google.com/document/d/11GgFA-YQSk5ACpnmGbqgi8uEdxxBF6Hn/edit"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-2-v1.0.0/PLAY-v1.0.0.md"
       }
     ],
     features: [
@@ -218,7 +218,7 @@ const GAMES = {
     id: "dwh1",
     title: "Days With Howie",
     version: "Official v1.1.0",
-    releaseDate: "2026",
+    releaseDate: "Dec 27, 2026",
     team: "Devon Turner & august988",
     engine: "Godot 4.7.2 (GL Compatibility)",
     display: "960 x 720 (4:3)",
@@ -270,25 +270,25 @@ const GAMES = {
         cls: "primary",
         label: "Download for Apple Silicon Mac",
         sub: "Days-With-Howie-AppleSilicon-v1.1.0.zip (77.3 MB)",
-        url: "https://drive.google.com/file/d/1XBGev_FT5qdvBogYhDhpGF4EWYvRAr7D/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-1-v1.1.0/Days-With-Howie-AppleSilicon-v1.1.0.zip"
       },
       {
         cls: "primary",
         label: "Download for Windows x64",
         sub: "Days-With-Howie-Windows64-v1.1.0.zip (86.3 MB)",
-        url: "https://drive.google.com/file/d/1CKTw78dkxGWtLdNjaSD3kQ-wq3VI7BbF/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-1-v1.1.0/Days-With-Howie-Windows64-v1.1.0.zip"
       },
       {
         cls: "secondary",
         label: "Windows Split EXE (10 Parts)",
-        sub: "For slower connections + Rebuild-Howie.cmd",
-        url: "https://drive.google.com/drive/folders/1JtR6IYXJc3XnpKX7_VPhr7fFApn2-4DB"
+        sub: "Get all 10 parts and Rebuild-Howie.cmd on GitHub",
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/tag/game-1-v1.1.0#split-download"
       },
       {
         cls: "subtle",
         label: "SHA-256 Checksums",
         sub: "Days-With-Howie-v1.1.0-SHA256SUMS.txt",
-        url: "https://drive.google.com/file/d/102z0RkE7SA1IxSjqbBvmm101by-hEe69/view"
+        url: "https://github.com/thesharkzmanout/days-with-howie/releases/download/game-1-v1.1.0/Days-With-Howie-v1.1.0-SHA256SUMS.txt"
       }
     ],
     features: [

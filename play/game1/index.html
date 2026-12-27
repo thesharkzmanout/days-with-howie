@@ -50,7 +50,8 @@
   }
   :fullscreen .stage-wrap, :-webkit-full-screen .stage-wrap { height: 100%; }
   #canvas {
-    display: block; width: 100%; height: 100%; outline: none;
+    display: block; outline: none; image-rendering: auto;
+    box-shadow: 0 0 36px rgba(0, 0, 0, 0.85);
   }
   #status {
     position: absolute; inset: 0;
@@ -75,7 +76,7 @@
   }
   dialog#ctrlDialog {
     background: #171324; color: #f8f2e4; border: 3px solid #f5dc8f;
-    border-radius: 14px; padding: 18px 22px; max-width: 560px; width: 92vw;
+    border-radius: 14px; padding: 18px 22px; max-width: 580px; width: 92vw;
     box-shadow: 0 14px 40px rgba(0,0,0,0.8);
   }
   dialog#ctrlDialog::backdrop { background: rgba(0,0,0,0.72); }
@@ -113,9 +114,9 @@
 <div class="arcade-shell" id="arcadeShell">
   <header class="arcade-bar">
     <div class="bar-left">
-      <a class="bar-btn" href="https://days-with-howie.pages.dev/#dwh1">&lt;- Counter</a>
+      <a class="bar-btn" href="../../index.html#dwh1">&lt;- Counter</a>
       <span class="bar-title">Days With Howie (v1.1.0)</span>
-      <span class="bar-sub">WebGL 2.0 | Keyboard + Controller</span>
+      <span class="bar-sub">WebGL 2.0 | 960x720 Fast Mode | Controller Ready</span>
     </div>
     <div class="bar-right">
       <button type="button" class="bar-btn" id="helpBtn">Controls</button>
@@ -124,7 +125,7 @@
   </header>
 
   <main class="stage-wrap" id="stageWrap">
-    <canvas id="canvas">Your browser does not support WebGL 2.0 / HTML5 Canvas.</canvas>
+    <canvas id="canvas" width="960" height="720">Your browser does not support WebGL 2.0 / HTML5 Canvas.</canvas>
     <div id="status">
       <img id="status-splash" src="index.icon.png" alt="Days With Howie (v1.1.0)">
       <h1 id="status-title">Days With Howie (v1.1.0)</h1>
@@ -139,12 +140,12 @@
 <dialog id="ctrlDialog">
   <h2>Days With Howie (v1.1.0) - Controls</h2>
   <ul>
-      <li><strong>Menus &amp; Dialogue:</strong> Mouse Click, Arrow Keys / WASD + Enter/Space, or Controller D-Pad/Stick + A (B = Back, START = Pause).</li>
-      <li><strong>3D Kitchen:</strong> Click stations, keys 1-6 + Enter, or Controller D-Pad/LB/RB + A (Y = Ring Bell).</li>
-      <li><strong>3D Mopping:</strong> WASD move, Q/E or Right Stick turn, F / X sign, Hold Space / A / RT to mop.</li>
-      <li><strong>3D Driving:</strong> W/S or RT/LT gas &amp; brake, A/D or Left Stick steer, TAB / Y radio.</li>
-      <li><strong>Flipside &amp; Battles:</strong> WASD/Arrows or Left Stick move, E/Space/A interact, ESC/START pause.</li>
-    </ul>
+      <li><strong>Menus &amp; Dialogue:</strong> Mouse Click, Arrows/WASD + Z/Enter/Space, or Controller D-Pad/Stick + A (B = Back/Skip, Y = Rooms/Bag, START = Pause).</li>
+      <li><strong>3D Kitchen:</strong> Click stations, keys 1-6 + R clear + Enter bell, or Controller D-Pad/LB/RB + A (Y = Bell, X = Clear).</li>
+      <li><strong>3D Mopping:</strong> WASD move, Q/E turn, F or Right-Click place wet-floor sign, Hold Space / Left-Click / A / RT to mop.</li>
+      <li><strong>3D Challenger Drive:</strong> W/S or RT/LT gas &amp; brake, A/D or Left Stick steer, E park, TAB / SELECT skip.</li>
+      <li><strong>Flipside Exploration &amp; RPG:</strong> WASD/Arrows or Left Stick move, E/Space/A interact, turn-based menu with A/B or Click.</li>
+  </ul>
   <p style="font-size:0.84rem; color:#f5dc8f; margin:0 0 12px;">
     Tip: Press any button on an Xbox, PlayStation, or Switch Pro controller to wake it up in your browser!
   </p>
@@ -153,10 +154,80 @@
   </form>
 </dialog>
 
-<script src="index.js?v=direct2"></script>
+<script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":1,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19473296,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":1,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19474000,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+  const statusOverlay = document.getElementById('status');
+  const statusProgress = document.getElementById('status-progress');
+  const statusPct = document.getElementById('status-pct');
+  const statusNotice = document.getElementById('status-notice');
+  const canvas = document.getElementById('canvas');
+  const stageWrap = document.getElementById('stageWrap');
+  const helpBtn = document.getElementById('helpBtn');
+  const ctrlDialog = document.getElementById('ctrlDialog');
+  const fsBtn = document.getElementById('fsBtn');
+
+  helpBtn.addEventListener('click', function () { ctrlDialog.showModal(); });
+  ctrlDialog.addEventListener('close', function () { canvas.focus(); });
+  fsBtn.addEventListener('click', function () {
+    const target = document.getElementById('arcadeShell');
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(function(){});
+    } else if (target.requestFullscreen) {
+      target.requestFullscreen().catch(function(){});
+    }
+    setTimeout(function(){ canvas.focus(); }, 80);
+  });
+
+  function fitCanvas() {
+    const availW = stageWrap.clientWidth || window.innerWidth;
+    const availH = stageWrap.clientHeight || window.innerHeight;
+    const scale = Math.min(availW / 960, availH / 720);
+    canvas.style.width = Math.max(320, Math.floor(960 * scale)) + 'px';
+    canvas.style.height = Math.max(240, Math.floor(720 * scale)) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  document.addEventListener('fullscreenchange', function(){ setTimeout(fitCanvas, 50); });
+  fitCanvas();
+
+  function displayFailureNotice(err) {
+    console.error(err);
+    statusNotice.style.display = 'block';
+    statusProgress.style.display = 'none';
+    statusPct.textContent = 'Could not launch in this browser.';
+    statusNotice.textContent = (err instanceof Error ? err.message : String(err || 'Unknown WebGL 2.0 / WebAssembly error.'));
+  }
+
+  const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+  if (missing.length !== 0) {
+    displayFailureNotice('This browser is missing required features: ' + missing.join(', ') + '. Try Chrome, Edge, Firefox, or Safari 15+.');
+    return;
+  }
+
+  engine.startGame({
+    onProgress: function (current, total) {
+      if (current > 0 && total > 0) {
+        statusProgress.value = current;
+        statusProgress.max = total;
+        var pct = Math.min(100, Math.round((current / total) * 100));
+        var mbCur = (current / 1048576).toFixed(1);
+        var mbTot = (total / 1048576).toFixed(1);
+        statusPct.textContent = 'Downloading ' + mbCur + ' / ' + mbTot + ' MB (' + pct + '%)';
+      } else {
+        statusProgress.removeAttribute('value');
+        statusPct.textContent = 'Booting WebGL 2.0...';
+      }
+    }
+  }).then(function () {
+    statusOverlay.remove();
+    fitCanvas();
+    canvas.focus();
+  }, displayFailureNotice);
+}());
 </script>
-<script src="../launch.js?v=direct2"></script>
 </body>
 </html>

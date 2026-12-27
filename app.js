@@ -1,4 +1,116 @@
+// Auto-route WebGL 2.0 browser games: local ./play/ on GitHub Pages / localhost,
+// or straight to GitHub Pages when hosted on Cloudflare Pages or any mirror!
+const GITHUB_PLAY_BASE = "https://thesharkzmanout.github.io/days-with-howie/play";
+const FORCE_GITHUB_PLAY = false;
+const USE_LOCAL_PLAY =
+  !FORCE_GITHUB_PLAY &&
+  (window.location.hostname.endsWith("github.io") ||
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.protocol === "file:");
+
+function playUrl(gameFolder) {
+  return (USE_LOCAL_PLAY ? "./play" : GITHUB_PLAY_BASE) + "/" + gameFolder + "/";
+}
+
 const GAMES = {
+  dwh3: {
+    id: "dwh3",
+    title: "Days With Howie 3: The Fantastic, Bombastic, Amazing Sequel",
+    version: "Official v2.2.0 Gold",
+    releaseDate: "Dec 26, 2026",
+    team: "Devon Turner, august988, Antigravity & Codex",
+    engine: "Godot 4.7.2 (GL Compatibility)",
+    display: "960 x 720 (4:3) + 3D SRT8 + Undertale Combat",
+    vibe: "Peak Multiverse Chaos & Heart",
+    pitch:
+      "Friday night dinner at Chili's Booth 7 explodes into a 6-world multiverse adventure! Features an optional 60-second Story So Far recap, 3D Challenger SRT8 driving and street races, Undertale boss battles with Mabel onstage, 15 Dave Miller voice clips, 4 Secret Joke Endings, a 33-track Jukebox, and 4-player Halo 2 night!",
+    chips: [
+      "3,155/3,155 Automated Tests",
+      "33-Track OST Jukebox",
+      "60s Story So Far Recap",
+      "4 Secret Joke Endings",
+      "15-Game Arcade + 100% Gold Stamp"
+    ],
+    shots: [
+      {
+        src: "./assets/shots/dwh3-title.webp",
+        caption: "Title Screen (v2.2.0): Story So Far recap, 33-Track Jukebox, live 100% Completion Stamp, and the full 7-member crew."
+      },
+      {
+        src: "./assets/shots/dwh3-booth.webp",
+        caption: "Act I - Chili's Booth 7: Seven friends, one mysterious $2.99 table game charge, and Channel 7 Breaking News."
+      },
+      {
+        src: "./assets/shots/dwh3-drive.webp",
+        caption: "3D Challenger SRT8 Street Race: Live cockpit gauges and Hubert riding shotgun against Barry's red Pontiac Torrent!"
+      },
+      {
+        src: "./assets/shots/dwh3-ddlc.webp",
+        caption: "Act II Multiverse Montage: Hop across Undertale, DDLC (all 4 custom poses!), Minecraft PS3, GTA SA, and 1987 DSaF."
+      },
+      {
+        src: "./assets/shots/dwh3-battle.webp",
+        caption: "Undertale-Style Boss Combat: Dodge pickles, sax waves, and blue/orange bars with unkillable Mabel throwing fireballs!"
+      },
+      {
+        src: "./assets/shots/dwh3-halo2.webp",
+        caption: "Epilogue - Halo 2 Game Night: 4-player Original Xbox split-screen on Lockout with live killfeed and plasma grenades!"
+      }
+    ],
+    downloads: [
+      {
+        cls: "play-web",
+        label: "PLAY IN BROWSER! (Instant WebGL 2.0)",
+        sub: "No install! Works on Mac, Intel Mac, Chromebook, Windows, Linux & Controllers",
+        url: playUrl("game3"),
+        sameTab: USE_LOCAL_PLAY
+      },
+      {
+        cls: "primary",
+        label: "Download for Apple Silicon Mac",
+        sub: "DaysWithHowie3-v2.2.0-Apple-Silicon.zip (131.3 MB)",
+        url: "https://drive.google.com/file/d/1yyH_O4HUJH97FvMkBMPcjfvlQIfoyZE_/view"
+      },
+      {
+        cls: "primary",
+        label: "Download for Windows x64",
+        sub: "DaysWithHowie3-v2.2.0-Windows-x64.zip (139.0 MB)",
+        url: "https://drive.google.com/file/d/1tLY6BilEIXkSCKR5d613qOhYyQR2Jvse/view"
+      },
+      {
+        cls: "secondary",
+        label: "Portable Godot Pack (.pck)",
+        sub: "DaysWithHowie3-v2.2.0.pck (106.3 MB)",
+        url: "https://drive.google.com/file/d/1QFmHB43Y0DXfga0taJSlakp2qooWjBaw/view"
+      }
+    ],
+    features: [
+      {
+        head: "Newcomer-Friendly Story So Far:",
+        body: "Jump right in with an optional 7-slide 60-second Story So Far recap on the Title Screen, or continue straight from Game 2's Family Ending."
+      },
+      {
+        head: "6-World Multiverse & 15 Arcade Modes:",
+        body: "Playable Chili's Refill Rush, DDLC cupcake baking/tea/snack raid/piano, 1987 DSaF pizza & springlock shifts, 3D Challenger street/drag/VR races, and 4P Halo 2!"
+      },
+      {
+        head: "33-Track Jukebox & Voice Acting:",
+        body: "Listen to 21 recomposed multi-section tracks plus 12 returning trilogy classics anytime, plus 15 authentic Dave Miller voice clips."
+      },
+      {
+        head: "4 Secret Joke Endings & 100% Gold Stamp:",
+        body: "Track Story completion, all 4 custom-illustrated Secret Joke Endings, and all 15 Arcade clears for the gleaming 100% Gold Stamp!"
+      }
+    ],
+    macNote:
+      "Apple Silicon Mac (M1/M2/M3/M4, macOS 13+). Unzip, move Days With Howie 3.app to Applications, right-click -> Open (or run: xattr -cr \"Days With Howie 3.app\"). Older Intel Macs can Play in Browser above!",
+    winNote:
+      "Verified on Windows 10/11! Extract the full ZIP first, then run DaysWithHowie3.exe with DaysWithHowie3.pck beside it. Click More info -> Run anyway if SmartScreen asks.",
+    webNote:
+      "Fast 960x720 WebGL 2.0 mode runs in Chrome, Firefox, Edge, or Safari 15+ (Mac, Intel Mac, Chromebook, Windows, Linux). Saves automatically in browser storage; press any Xbox/PS/Switch controller button to wake it up!"
+  },
+
   dwh2: {
     id: "dwh2",
     title: "Days With Howie 2: The Unreachable",
@@ -47,9 +159,9 @@ const GAMES = {
       {
         cls: "play-web",
         label: "PLAY IN BROWSER! (Instant WebGL 2.0)",
-        sub: "No install! Works on Mac, Intel Mac, Chromebook, Windows & Controllers",
-        url: "./play/game2/",
-        sameTab: true
+        sub: "No install! Works on Mac, Intel Mac, Chromebook, Windows, Linux & Controllers",
+        url: playUrl("game2"),
+        sameTab: USE_LOCAL_PLAY
       },
       {
         cls: "primary",
@@ -95,11 +207,11 @@ const GAMES = {
       }
     ],
     macNote:
-      "Locally ad-hoc signed. Unzip, move Days With Howie 2.app to Applications, right-click -> Open (or approve in System Settings > Privacy & Security).",
+      "Apple Silicon Mac (M1/M2/M3/M4, macOS 13+). Unzip, move Days With Howie 2.app to Applications, right-click -> Open. Older Intel Macs can Play in Browser above!",
     winNote:
       "Extract the full ZIP first. Launch DaysWithHowie2.exe from the extracted folder and keep DaysWithHowie2.pck right beside it.",
     webNote:
-      "Runs directly in Chrome, Firefox, Edge, or Safari 15+ (including Chromebooks & older Intel Macs). Saves automatically in browser storage; press any button on an Xbox/PS/Switch controller to wake it up!"
+      "Fast 960x720 WebGL 2.0 mode runs in Chrome, Firefox, Edge, or Safari 15+ (Mac, Intel Mac, Chromebook, Windows, Linux). Saves automatically in browser storage; press any Xbox/PS/Switch controller button to wake it up!"
   },
 
   dwh1: {
@@ -150,9 +262,9 @@ const GAMES = {
       {
         cls: "play-web",
         label: "PLAY IN BROWSER! (Instant WebGL 2.0)",
-        sub: "No install! Works on Mac, Intel Mac, Chromebook, Windows & Controllers",
-        url: "./play/game1/",
-        sameTab: true
+        sub: "No install! Works on Mac, Intel Mac, Chromebook, Windows, Linux & Controllers",
+        url: playUrl("game1"),
+        sameTab: USE_LOCAL_PLAY
       },
       {
         cls: "primary",
@@ -198,11 +310,11 @@ const GAMES = {
       }
     ],
     macNote:
-      "Locally ad-hoc signed. Unzip, move Days With Howie.app to Applications, right-click -> Open (or approve in System Settings > Privacy & Security).",
+      "Apple Silicon Mac (M1/M2/M3/M4, macOS 13+). Unzip, move Days With Howie.app to Applications, right-click -> Open. Older Intel Macs can Play in Browser above!",
     winNote:
       "Extract the ZIP and run Days-With-Howie-Windows64-v1.1.0.exe. Unsigned indie build; click More info -> Run anyway if SmartScreen asks.",
     webNote:
-      "Runs directly in Chrome, Firefox, Edge, or Safari 15+ (including Chromebooks & older Intel Macs). Saves automatically in browser storage; press any button on an Xbox/PS/Switch controller to wake it up!"
+      "Fast 960x720 WebGL 2.0 mode runs in Chrome, Firefox, Edge, or Safari 15+ (Mac, Intel Mac, Chromebook, Windows, Linux). Saves automatically in browser storage; press any Xbox/PS/Switch controller button to wake it up!"
   }
 };
 
@@ -245,27 +357,46 @@ const CREW = [
   },
   {
     name: "Bertha",
-    role: "Pink Shark / Chaos",
+    role: "Pink Shark / Reality Check",
     img: "./assets/stickers/bertha.webp",
     quotes: [
-      "Did somebody say unlimited fries?! Put me on the kitchen shift!",
+      "Existential dread is not an excuse to fail a health inspection.",
       "Don't worry Milo, we've got your back in the Flipside!"
     ]
   },
   {
     name: "Mabel",
-    role: "Healer & Fireball Owl (Game 2)",
+    role: "Healer & Fireball Owl",
     img: "./assets/stickers/mabel.webp",
     quotes: [
       "Here dear, have a slice of warm pie and three golden lantern fireballs!",
-      "Oh my, what a lovely parking lot you all have here."
+      "I just kept tossing those pretty glowing blue snowballs in Halo 2, dear!"
+    ]
+  },
+  {
+    name: "Hubert",
+    role: "Tech Genius / Shotgun Co-Pilot",
+    img: "./assets/stickers/hubert.webp",
+    quotes: [
+      "Seatbelt's on. If we lose to a 2008 Pontiac Torrent I am walking home.",
+      "Best twenty-dollar Xbox game ever made."
+    ]
+  },
+  {
+    name: "Dev",
+    role: "Creator / Chateau Host",
+    img: "./assets/stickers/dev.webp",
+    quotes: [
+      "Always check the baseboard outlet first, man.",
+      "These sunglasses stay on indoors too, by the way. Who wants Lockout on Halo 2?"
     ]
   }
 ];
 
-let currentGame = window.location.hash === "#dwh1" ? "dwh1" : "dwh2";
+const initialHash = window.location.hash.replace("#", "");
+let currentGame = GAMES[initialHash] ? initialHash : "dwh3";
 let currentShot = 0;
-let currentOS = /Win/i.test(navigator.platform || "") ? "win" : "mac";
+let currentOS = "web";
 let selectedCrew = 0;
 const crewQuoteIdx = {};
 
@@ -279,6 +410,16 @@ const lbCounter = document.getElementById("lbCounter");
 const shiftToggle = document.getElementById("shiftToggle");
 const secretToast = document.getElementById("secretToast");
 
+// Ensure bottom collection "Play in Browser!" links route cleanly on Cloudflare Pages vs GitHub Pages
+document.querySelectorAll("[data-play-game]").forEach((link) => {
+  const folder = link.dataset.playGame;
+  link.href = playUrl(folder);
+  if (!USE_LOCAL_PLAY) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+});
+
 function renderGame() {
   const g = GAMES[currentGame];
   if (currentShot >= g.shots.length) currentShot = 0;
@@ -290,20 +431,20 @@ function renderGame() {
   const reqs = isWeb
     ? [
         ["Browser", "Chrome, Firefox, Edge, or Safari 15+"],
-        ["Devices", "Mac, Older Intel Mac, Chromebook, Windows"],
-        ["Graphics", "WebGL 2.0 + WebAssembly (Single-Threaded)"],
-        ["Download", "~20 MB game pack + engine (auto-cached)"],
+        ["Devices", "Mac, Older Intel Mac, Chromebook, Windows, Linux"],
+        ["Graphics", "Fast 960x720 WebGL 2.0 + WebAssembly"],
+        ["Download", "19 - 34 MB game pack + engine (auto-cached)"],
         ["Saves", "Automatic in Browser Storage (IndexedDB)"],
         ["Input", "Keyboard, Mouse, Xbox / PS / Switch Controller"]
       ]
     : isMac
     ? [
         ["OS", "macOS 13 (Ventura) or newer"],
-        ["CPU", "Apple Silicon (M1 / M2 / M3 / M4)"],
+        ["CPU", "Apple Silicon (M1 / M2 / M3 / M4) - Intel uses Web!"],
         ["RAM", "4 GB RAM"],
         ["GPU", "Metal / OpenGL 3.3 compatible"],
         ["Disk", "250 MB free space"],
-        ["Input", "Keyboard + Mouse or Trackpad"]
+        ["Input", "Keyboard, Mouse/Trackpad, or Controller"]
       ]
     : [
         ["OS", "Windows 10 / 11 (64-bit)"],
@@ -311,7 +452,7 @@ function renderGame() {
         ["RAM", "4 GB RAM"],
         ["GPU", "OpenGL 3.3 / DirectX 11"],
         ["Disk", "250 MB free space"],
-        ["Input", "Keyboard + Mouse"]
+        ["Input", "Keyboard, Mouse, or Controller"]
       ];
 
   document.querySelectorAll(".special-card").forEach((btn) => {
@@ -416,7 +557,7 @@ function renderGame() {
       <div class="receipt-wrap" aria-label="System requirements receipt">
         <div class="receipt-head">
           <h2>SYSTEM SPECS RECEIPT</h2>
-          <p>HOWIE'S WINGS, FRIES &amp; TIRES  |  TABLE 07</p>
+          <p>HOWIE'S WINGS, FRIES &amp; TIRES  |  BOOTH 07</p>
         </div>
 
         <div class="os-tabs" role="tablist" aria-label="Platform">
@@ -622,6 +763,20 @@ window.addEventListener("keydown", (e) => {
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => secretToast.classList.remove("show"), 3600);
     }
+  }
+});
+
+// Route bottom Trilogy "Play in Browser!" links to local ./play/ on GitHub Pages,
+// or straight to GitHub Pages when hosted on Cloudflare Pages or any mirror.
+document.querySelectorAll("[data-play-game]").forEach((link) => {
+  const folder = link.dataset.playGame;
+  link.href = playUrl(folder);
+  if (USE_LOCAL_PLAY) {
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
+  } else {
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener noreferrer");
   }
 });
 
